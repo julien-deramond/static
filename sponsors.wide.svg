@@ -4,7 +4,7 @@
 text {
   font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
-  fill: #8F929A;
+  fill: #A3A19B;
 }
 .sponsorkit-link {
   cursor: pointer;
@@ -15,13 +15,13 @@ text {
 }
 .sponsorkit-url {
   font-size: 11px;
-  fill: #3AB9BF;
+  fill: #E9E8E5;
 }
 .sponsorkit-name {
-  fill: #E6E8EC;
+  fill: #E9E8E5;
 }
 </style>
-<rect width="1800" height="414" fill="#0A0C11"/><rect x="0.5" y="0.5" width="1799" height="413" fill="none" stroke="#292C33"/><path d="M10,26 V10 H26 M1774,404 H1790 V388" fill="none" stroke="#3AB9BF" stroke-width="1.5" stroke-linecap="square"/><text x="900" y="40" text-anchor="middle" class="sponsorkit-tier-title">GOLD SPONSORS</text><a href="https://markdotto.com" class="sponsorkit-link" target="_blank" id="mdo">
+<rect width="1800" height="414" fill="#1A1918"/><rect x="0.5" y="0.5" width="1799" height="413" fill="none" stroke="#292C33"/><path d="M10,26 V10 H26 M1774,404 H1790 V388" fill="none" stroke="#E9E8E5" stroke-width="1.5" stroke-linecap="square"/><text x="900" y="40" text-anchor="middle" class="sponsorkit-tier-title">GOLD SPONSORS</text><a href="https://markdotto.com" class="sponsorkit-link" target="_blank" id="mdo">
   <text x="900" y="153" text-anchor="middle" class="sponsorkit-name" fill="currentColor">Mark Otto</text>
   
   <clipPath id="c0">

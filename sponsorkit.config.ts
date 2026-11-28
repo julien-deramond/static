@@ -1,12 +1,13 @@
 import { BadgePreset, defineConfig, partitionTiers, tierPresets } from 'sponsorkit'
 
-// The images are shown on other sites and on both GitHub themes, so they carry their own dark background. Web fonts
-// can't load in an SVG shown with <img>, so the text falls back to system fonts.
-const FIELD = '#0A0C11'
-const LINE = '#292C33'
-const TEXT = '#E6E8EC'
-const MUTED = '#8F929A'
-const CYAN = '#3AB9BF'
+// The images are shown on other sites and on both GitHub themes, so they carry their own paper background. Web fonts
+// can't load in an SVG shown with <img>, so the text falls back to system fonts. SPONSORKIT_THEME picks the paper:
+// dark by default (sponsors.*, the images other READMEs link to), light for sponsors-light.* (build.sh).
+const THEMES = {
+  light: { FIELD: '#FCFCFD', LINE: '#CDD1D9', TEXT: '#141416', MUTED: '#424448' },
+  dark: { FIELD: '#1A1918', LINE: '#292C33', TEXT: '#E9E8E5', MUTED: '#A3A19B' },
+}
+const { FIELD, LINE, TEXT, MUTED } = THEMES[process.env.SPONSORKIT_THEME === 'light' ? 'light' : 'dark']
 const BRACKET = 16
 const INSET = 10
 
@@ -37,14 +38,14 @@ text {
 }
 .sponsorkit-url {
   font-size: 11px;
-  fill: ${CYAN};
+  fill: ${TEXT};
 }
 .sponsorkit-name {
   fill: ${TEXT};
 }
 `,
-  // The default tier layout, then the frame drawn under it once the height is known: the dark background, a 1px border
-  // and cyan corner brackets on two opposite corners. An image with no sponsor stays empty, as before.
+  // The default tier layout, then the frame drawn under it once the height is known: the paper, a 1px border and
+  // corner brackets in ink on two opposite corners. An image with no sponsor stays empty, as before.
   async customComposer(composer, sponsors, config) {
     composer.addSpan(config.padding?.top ?? 20)
     let empty = true
@@ -74,7 +75,7 @@ text {
     const b = h - INSET
     composer.body = `<rect width="${w}" height="${h}" fill="${FIELD}"/>`
       + `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" fill="none" stroke="${LINE}"/>`
-      + `<path d="M${x},${y + BRACKET} V${y} H${x + BRACKET} M${r - BRACKET},${b} H${r} V${b - BRACKET}" fill="none" stroke="${CYAN}" stroke-width="1.5" stroke-linecap="square"/>`
+      + `<path d="M${x},${y + BRACKET} V${y} H${x + BRACKET} M${r - BRACKET},${b} H${r} V${b - BRACKET}" fill="none" stroke="${TEXT}" stroke-width="1.5" stroke-linecap="square"/>`
       + composer.body
   },
   tiers: [
